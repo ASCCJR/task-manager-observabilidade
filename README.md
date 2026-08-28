@@ -2,8 +2,9 @@
 
 Gerenciador de Tarefas (Task Manager) com Next.js 14 e PostgreSQL.
 
-> Esta branch (`main`) contém só a aplicação. Kubernetes, Terraform, CI/CD e
-> observabilidade ficam na branch `dev_aula`, usada na aula.
+> Esta cópia local também contém a atividade avaliativa de Kubernetes:
+> manifests, Terraform, Helm e observabilidade. Esses arquivos ainda não fazem
+> parte da branch original do professor.
 
 ## Demonstração
 
@@ -134,16 +135,30 @@ docker build -t task-manager .
 docker run -p 3000:3000 task-manager
 ```
 
-## Kubernetes, Terraform, CI/CD e Observabilidade
+## Atividade Kubernetes, Terraform e Observabilidade
 
-Não fazem parte desta branch. Veja a branch `dev_aula` deste repositório para
-os manifests Kubernetes, o Terraform (k3d + Helm) e o workflow de CI/CD.
+Os manifests da aplicação estão em `k8s/`. A implementação completa da
+atividade — cluster k3d, deploy, Prometheus, Grafana, Loki, Promtail e dashboard
+— está documentada em [`terraform/README.md`](terraform/README.md).
+
+O bônus de CI/CD está em [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml):
+ele executa os testes com PostgreSQL, compila a aplicação, valida o Terraform,
+constrói a imagem Docker e a publica no GHCR quando há `push`.
+
+Resumo da execução:
+
+```bash
+cd terraform
+terraform init
+terraform plan -out=tfplan
+terraform apply tfplan
+```
 
 ## Branches
 
-- **main**: só a aplicação (Next.js + API + Docker).
-- **dev_aula**: aplicação + Kubernetes + Terraform + CI/CD + observabilidade
-  (usada na aula).
+- **main do professor**: aplicação Next.js + API + Docker.
+- **cópia local atual**: aplicação + manifests Kubernetes + atividade
+  Terraform/Helm/observabilidade.
 
 ## Licença
 

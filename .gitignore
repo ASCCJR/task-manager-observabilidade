@@ -10,3 +10,12 @@ build
 *.env.production.local
 coverage
 package-lock.json
+
+# Terraform local state and generated access files
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/terraform.tfvars
+terraform/kubeconfig
+terraform/tfplan
+terraform/crash.log
